@@ -1,0 +1,215 @@
+[
+    {
+        "id": "p1",
+        "name": "Cellular Dew Botanical Serum",
+        "brand": "Lumière Botanica",
+        "category": "Skincare",
+        "price": 94,
+        "originalPrice": 112,
+        "stock": 48,
+        "description": "A golden, cold-pressed botanical elixir combining 15% stabilized Vitamin C with multi-weight Hyaluronic Acid for instant glass-skin luminosity. Sizes — 30 ml, 50 ml.",
+        "images": [
+            "serum",
+            "portrait",
+            "hero"
+        ]
+    },
+    {
+        "id": "p2",
+        "name": "Velour Satin Lip & Cheek Duo",
+        "brand": "Maison Velours",
+        "category": "Makeup",
+        "price": 58,
+        "originalPrice": 58,
+        "stock": 64,
+        "description": "Weightless cashmere-matte lip color paired with a cloud-soft cream blush compact infused with plant squalane. Sizes — Full Size Set. Shades — 01 Plum Velours, 02 Rose Cachemire, 03 Figuier Rouge, 04 Petal Bare.",
+        "images": [
+            "makeup",
+            "portrait",
+            "hero"
+        ]
+    },
+    {
+        "id": "p3",
+        "name": "Rosewater & Amber Eau de Parfum",
+        "brand": "Solène Paris",
+        "category": "Fragrance",
+        "price": 145,
+        "originalPrice": 165,
+        "stock": 22,
+        "description": "Hand-macerated Centifolia rose, crushed pink pepper, and warm ambergris resin in a sculptural crystal flacon. Sizes — 50 ml, 100 ml.",
+        "images": [
+            "fragrance",
+            "hero"
+        ]
+    },
+    {
+        "id": "p4",
+        "name": "Ceramide Barrier Cloud Crème + Gua Sha",
+        "brand": "Aura Pure",
+        "category": "Skincare",
+        "price": 78,
+        "originalPrice": 92,
+        "stock": 35,
+        "description": "Whipped 3:1:1 ceramide barrier cream paired with a hand-carved rose quartz Gua Sha for sculpted, calm skin. Sizes — 50 ml + Tool.",
+        "images": [
+            "cream",
+            "serum"
+        ]
+    },
+    {
+        "id": "p5",
+        "name": "Niacinamide 10% Pore Refining Drops",
+        "brand": "Kōsei Lab",
+        "category": "Face care",
+        "price": 46,
+        "originalPrice": 54,
+        "stock": 90,
+        "description": "Clinical-grade 10% Niacinamide buffered with zinc PCA and soothing panthenol to clarify congested pores. Sizes — 30 ml.",
+        "images": [
+            "serum",
+            "cream"
+        ]
+    },
+    {
+        "id": "p6",
+        "name": "Botanical Silk Hair Elixir",
+        "brand": "Lumière Botanica",
+        "category": "Haircare",
+        "price": 62,
+        "originalPrice": 62,
+        "stock": 41,
+        "description": "Infused with camellia seed, rosemary leaf, and weightless squalane to seal split ends and impart mirror shine. Sizes — 50 ml, 100 ml.",
+        "images": [
+            "fragrance",
+            "serum"
+        ]
+    },
+    {
+        "id": "p7",
+        "name": "Invisible Dew SPF 50+ Veil",
+        "brand": "Aura Pure",
+        "category": "Sunscreen",
+        "price": 42,
+        "originalPrice": 48,
+        "stock": 75,
+        "description": "Zero-white-cast Korean UV essence that doubles as a hydrating makeup-gripping primer. Sizes — 50 ml.",
+        "images": [
+            "cream",
+            "portrait"
+        ]
+    },
+    {
+        "id": "p8",
+        "name": "Silk Skin Luminous Foundation",
+        "brand": "Maison Velours",
+        "category": "Makeup",
+        "price": 68,
+        "originalPrice": 68,
+        "stock": 52,
+        "description": "Serum-infused medium buildable foundation delivering a second-skin satin finish that never settles into fine lines. Sizes — 30 ml. Shades — 110 Porcelain Ivory, 220 Warm Sand, 310 Golden Honey, 340 Neutral Olive, 420 Rich Caramel, 510 Deep Espresso.",
+        "images": [
+            "portrait",
+            "makeup"
+        ]
+    },
+    {
+        "id": "p9",
+        "name": "Peptide Firming Eye Contour Balm",
+        "brand": "Éclat Atelier",
+        "category": "Eye care",
+        "price": 86,
+        "originalPrice": 98,
+        "stock": 31,
+        "description": "Cooling tri-peptide eye balm with gentle bakuchiol to smooth crow’s feet and brighten dark under-eye shadows. Sizes — 15 ml.",
+        "images": [
+            "cream",
+            "portrait"
+        ]
+    },
+    {
+        "id": "p10",
+        "name": "Plum Peptide Overnight Lip Mask",
+        "brand": "Maison Velours",
+        "category": "Lip care",
+        "price": 32,
+        "originalPrice": 36,
+        "stock": 110,
+        "description": "Cushion-rich overnight lip treatment packed with biomimetic peptides and plum seed butter. Sizes — 20 g. Shades — Sheer Plum, Rose Glaze.",
+        "images": [
+            "makeup",
+            "cream"
+        ]
+    },
+    {
+        "id": "p11",
+        "name": "Velvet Body Soufflé & Dry Oil",
+        "brand": "Solène Paris",
+        "category": "Bath and body",
+        "price": 64,
+        "originalPrice": 75,
+        "stock": 40,
+        "description": "Whipped shea and rosewater body soufflé that melts on contact, leaving skin velvety and delicately scented. Sizes — 200 ml.",
+        "images": [
+            "fragrance",
+            "cream"
+        ]
+    },
+    {
+        "id": "p12",
+        "name": "Rose Quartz Sculpting Ritual Tool",
+        "brand": "Éclat Atelier",
+        "category": "Beauty tools",
+        "price": 44,
+        "originalPrice": 52,
+        "stock": 58,
+        "description": "Ergonomically contoured natural rose quartz facial stone designed to stimulate lymphatic drainage. Sizes — Standard.",
+        "images": [
+            "cream",
+            "hero"
+        ]
+    },
+    {
+        "id": "p13",
+        "name": "Phyto-Retinol Bakuchiol Night Oil",
+        "brand": "Lumière Botanica",
+        "category": "Organic beauty",
+        "price": 88,
+        "originalPrice": 105,
+        "stock": 29,
+        "description": "100% organic cold-pressed bakuchiol + 0.3% encapsulated retinol alternative for gentle overnight resurfacing. Sizes — 30 ml.",
+        "images": [
+            "serum",
+            "fragrance"
+        ]
+    },
+    {
+        "id": "p14",
+        "name": "Cedar & Bergamot Men’s Recovery Balm",
+        "brand": "Kōsei Lab",
+        "category": "Men's grooming",
+        "price": 52,
+        "originalPrice": 60,
+        "stock": 45,
+        "description": "Ultra-matte post-shave and daily recovery gel-cream that calms razor irritation and hydrates without shine. Sizes — 75 ml.",
+        "images": [
+            "cream",
+            "fragrance"
+        ]
+    },
+    {
+        "id": "p15",
+        "name": "The Grand Atelier Glow Gift Coffret",
+        "brand": "Éclat Atelier",
+        "category": "Luxury beauty",
+        "price": 168,
+        "originalPrice": 215,
+        "stock": 18,
+        "description": "Our signature keepsake box housing Cellular Dew Serum, Velour Lip & Cheek Duo, Rose Quartz Tool, and Silk Pouch. Sizes — 4-Piece Coffret.",
+        "images": [
+            "hero",
+            "serum",
+            "makeup"
+        ]
+    }
+]

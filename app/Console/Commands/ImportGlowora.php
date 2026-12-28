@@ -1,0 +1,74 @@
+<?php
+
+namespace App\Console\Commands;
+
+use App\Models\Category;
+use App\Models\Product;
+use App\Models\User;
+use App\Services\ProductImageStorage;
+use Database\Seeders\CategorySeeder;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
+use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
+use RuntimeException;
+
+#[Signature('catalog:glowora {--apply}')]
+#[Description('Preview the GLOWORA demo catalog or import missing products locally')]
+class ImportGlowora extends Command
+{
+    public function handle(ProductImageStorage $storage): int
+    {
+        $folder = database_path('seeders/glowora/');
+        $items = json_decode(file_get_contents($folder.'products.json'), true, flags: JSON_THROW_ON_ERROR);
+        $images = [];
+        foreach ($items as $item) {
+            if (! in_array($item['category'], CategorySeeder::NAMES, true)
+                || preg_match('/footwear|shoes?|sandals?|slippers?|boots?|heels?|sneakers?|trainers?|loafers?|flip.flops?/i', $item['name'])
+                || $item['price'] <= 0 || $item['stock'] < 0) {
+                throw new RuntimeException('Invalid demo listing.');
+            }
+            foreach ($item['images'] as $key) {
+                if (! ctype_alpha($key)) {
+                    throw new RuntimeException('Invalid image key.');
+                }
+                $images[$key] ??= $storage->encode(file_get_contents($folder.$key.'.jpg'));
+            }
+            $this->line(implode(' | ', [$item['id'], $item['category'], $item['name'], 'USD '.$item['price'], $item['stock'], implode(',', $item['images'])]));
+        }
+        if (! $this->option('apply')) {
+            return self::SUCCESS;
+        }
+
+        $testing = app()->runningUnitTests() && DB::getDriverName() === 'sqlite' && DB::getDatabaseName() === ':memory:';
+        if (config('shop.currency') !== 'USD' || (! $testing && (! app()->environment('local') || config('app.name') !== 'GLOWORA'
+            || DB::getDriverName() !== 'mysql' || DB::getDatabaseName() !== 'glowerora_ecom' || DB::scalar('SELECT DATABASE()') !== 'glowerora_ecom'
+            || ! DB::selectOne("SHOW SESSION STATUS LIKE 'Ssl_cipher'")->Value))) {
+            throw new RuntimeException('Check the GLOWORA demo database and currency.');
+        }
+
+        DB::transaction(function () use ($items, $images, $storage): void {
+            $vendor = User::where('email', 'vendor@glowerora.test')->where('role', 'vendor')->where('is_active', true)->lockForUpdate()->sole();
+            if (! $vendor->vendorProfile?->isApproved()) {
+                throw new RuntimeException('Approved demo vendor required.');
+            }
+            (new CategorySeeder)->run();
+            $categories = Category::active()->whereNull('parent_id')->pluck('id', 'name');
+            foreach ($items as $item) {
+                $product = Product::withTrashed()->firstOrCreate(
+                    ['vendor_id' => $vendor->id, 'sku' => 'GLOWORA-'.$item['id']],
+                    ['category_id' => $categories[$item['category']], 'name' => $item['name'], 'description' => $item['brand'].' · '.$item['description'],
+                        'price' => $item['price'], 'compare_at_price' => ($item['originalPrice'] ?? 0) > $item['price'] ? $item['originalPrice'] : null,
+                        'stock' => $item['stock'], 'status' => 'active', 'is_active' => true]
+                );
+                if ($product->wasRecentlyCreated) {
+                    foreach ($item['images'] as $position => $key) {
+                        $product->images()->create(['path' => $storage->store($images[$key]), 'is_primary' => $position === 0, 'sort_order' => $position + 1]);
+                    }
+                }
+            }
+        });
+
+        return self::SUCCESS;
+    }
+}
