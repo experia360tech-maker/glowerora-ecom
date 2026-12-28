@@ -7,12 +7,33 @@ use Illuminate\Database\Seeder;
 
 class CategorySeeder extends Seeder
 {
-    public const NAMES = ['Skincare', 'Makeup', 'Fragrance', 'Haircare', 'Bath and body', 'Beauty tools', 'Face care', 'Eye care', 'Lip care', 'Sunscreen', 'Organic beauty', 'Luxury beauty', "Men's grooming"];
+    public const TREE = [
+        'Skincare' => ['Face care', 'Eye care'],
+        'Makeup' => ['Lip care', 'Mascara'],
+        'Haircare' => ['Hair oils'],
+        'Fragrance' => ['Unisex fragrance'],
+        'Bath and body' => ['Body wash', "Men's grooming"],
+        'Beauty tools' => ['Facial massage'],
+        'Sunscreen' => ['Facial SPF'],
+    ];
 
     public function run(): void
     {
-        foreach (self::NAMES as $index => $name) {
-            Category::firstOrCreate(['name' => $name, 'parent_id' => null], ['sort_order' => $index + 1, 'is_active' => true]);
+        $this->seedTree();
+    }
+
+    /** @return array<string, int> */
+    public function seedTree(): array
+    {
+        $ids = [];
+        $order = 1;
+        foreach (self::TREE as $name => $children) {
+            $parent = Category::firstOrCreate(['name' => $name, 'parent_id' => null], ['sort_order' => $order++, 'is_active' => true]);
+            foreach ($children as $index => $child) {
+                $ids[$child] = Category::firstOrCreate(['name' => $child, 'parent_id' => $parent->id], ['sort_order' => $index + 1, 'is_active' => true])->id;
+            }
         }
+
+        return $ids;
     }
 }

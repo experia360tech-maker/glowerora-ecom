@@ -2,7 +2,6 @@
 
 namespace App\Console\Commands;
 
-use App\Models\Category;
 use App\Models\Product;
 use App\Models\User;
 use App\Services\ProductImageStorage;
@@ -21,9 +20,15 @@ class ImportGlowora extends Command
     {
         $folder = database_path('seeders/glowora/');
         $items = json_decode(file_get_contents($folder.'products.json'), true, flags: JSON_THROW_ON_ERROR);
+        $parents = [];
+        foreach (CategorySeeder::TREE as $parent => $children) {
+            foreach ($children as $child) {
+                $parents[$child] = $parent;
+            }
+        }
         $images = [];
         foreach ($items as $item) {
-            if (! in_array($item['category'], CategorySeeder::NAMES, true)
+            if (! isset($parents[$item['category']])
                 || preg_match('/footwear|shoes?|sandals?|slippers?|boots?|heels?|sneakers?|trainers?|loafers?|flip.flops?/i', $item['name'])
                 || $item['price'] <= 0 || $item['stock'] < 0) {
                 throw new RuntimeException('Invalid demo listing.');
@@ -32,9 +37,10 @@ class ImportGlowora extends Command
                 if (! ctype_alpha($key)) {
                     throw new RuntimeException('Invalid image key.');
                 }
-                $images[$key] ??= $storage->encode(file_get_contents($folder.$key.'.jpg'));
+                $file = $folder.$key.(is_file($folder.$key.'.webp') ? '.webp' : '.jpg');
+                $images[$key] ??= $storage->encode(file_get_contents($file));
             }
-            $this->line(implode(' | ', [$item['id'], $item['category'], $item['name'], 'USD '.$item['price'], $item['stock'], implode(',', $item['images'])]));
+            $this->line(implode(' | ', [$item['id'], $parents[$item['category']], $item['category'], $item['name'], 'USD '.$item['price'], $item['stock'], implode(',', $item['images'])]));
         }
         if (! $this->option('apply')) {
             return self::SUCCESS;
@@ -52,8 +58,7 @@ class ImportGlowora extends Command
             if (! $vendor->vendorProfile?->isApproved()) {
                 throw new RuntimeException('Approved demo vendor required.');
             }
-            (new CategorySeeder)->run();
-            $categories = Category::active()->whereNull('parent_id')->pluck('id', 'name');
+            $categories = (new CategorySeeder)->seedTree();
             foreach ($items as $item) {
                 $product = Product::withTrashed()->firstOrCreate(
                     ['vendor_id' => $vendor->id, 'sku' => 'GLOWORA-'.$item['id']],
