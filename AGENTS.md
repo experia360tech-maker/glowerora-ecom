@@ -47,7 +47,7 @@ Read `API.md` for the operation table, role requirements and workflow examples. 
 
 - Super-admin PUT/PATCH and DELETE for products, vendors, customers and orders live in Admin controllers. Products soft delete. Block account deletion with orders or current vendor listings. Only fully pending orders allow shipping edits, and only fully cancelled unpaid orders without returns or coupon usage allow deletion. See MarketplaceTest.
 
-GLOWORA uses USD. CategorySeeder::TREE maps seven departments to ten child categories. The local demo catalog combines six storefront products and four DummyJSON listings. Preview with catalog:glowora locally. Only use --apply after verifying the new database and approved vendor. The storefront uses embedded products until integrated.
+GLOWORA uses INR. The historical catalog importer requires USD and must not run on the converted database. CategorySeeder::TREE maps seven departments to ten child categories. The local demo catalog combines six storefront products and four DummyJSON listings. Preview with catalog:glowora locally. Only use --apply after verifying the new database and approved vendor. The storefront uses embedded products until integrated.
 
 ## Verification
 
@@ -78,7 +78,7 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Use descriptive names for variables and methods. For example, `isRegisteredForDiscounts`, not `discount()`.
 - Check for existing components to reuse before writing a new one.
 
-GLOWORA uses USD. CategorySeeder::TREE maps seven departments to ten child categories. The local demo catalog combines six storefront products and four DummyJSON listings. Preview with catalog:glowora locally. Only use --apply after verifying the new database and approved vendor. The storefront uses embedded products until integrated.
+GLOWORA uses INR. The historical catalog importer requires USD and must not run on the converted database. CategorySeeder::TREE maps seven departments to ten child categories. The local demo catalog combines six storefront products and four DummyJSON listings. Preview with catalog:glowora locally. Only use --apply after verifying the new database and approved vendor. The storefront uses embedded products until integrated.
 
 ## Verification Scripts
 

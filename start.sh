@@ -13,5 +13,6 @@ fi
 test -r "${MYSQL_ATTR_SSL_CA:?Missing CA bundle}"
 export APP_URL="${APP_URL:-${RENDER_EXTERNAL_URL:?Missing public URL}}"
 
+export SHOP_CURRENCY=INR
 php artisan migrate --force --no-interaction
 exec apache2-foreground

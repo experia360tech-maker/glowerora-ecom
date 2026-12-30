@@ -21,7 +21,7 @@ services:
         sync: false
 
       - key: SHOP_CURRENCY
-        value: USD
+        value: INR
 
       - key: APP_NAME
         value: "GLOWORA"

@@ -20,6 +20,7 @@ class ProductResource extends JsonResource
             'variants' => $this->whenLoaded('variants', fn () => self::collection($this->variants)),
             'slug' => $this->slug,
             'description' => $this->description,
+            'currency' => config('shop.currency'),
             'price' => $this->price,
             'compare_at_price' => $this->compare_at_price,
             'stock' => $this->stock,

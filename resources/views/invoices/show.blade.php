@@ -31,16 +31,16 @@ button{background:#144e53;color:white;padding:.8rem;border:0;border-radius:6px;c
 <thead><tr><th>Item</th><th>Qty</th><th>Unit price</th><th>Amount</th></tr></thead>
 <tbody>
 @foreach($items as $item)
-<tr><td>{{ $item->product_name }} {{ $item->variant }}<br>{{ $item->product_sku }}</td><td>{{ $item->quantity }}</td><td>{{ $item->unit_price }}</td><td>{{ $item->line_total }}</td></tr>
+<tr><td>{{ $item->product_name }} {{ $item->variant }}<br>{{ $item->product_sku }}</td><td>{{ $item->quantity }}</td><td>{{ \App\Support\Money::format($item->unit_price) }}</td><td>{{ \App\Support\Money::format($item->line_total) }}</td></tr>
 @endforeach
 </tbody>
 </table>
 <table class="summary">
-<tr><td>Subtotal</td><td>{{ $order->subtotal }}</td></tr>
-<tr><td>Discount</td><td>−{{ $order->discount_total }}</td></tr>
-<tr><td>Shipping</td><td>{{ $order->shipping_total }}</td></tr>
-<tr><td>Tax</td><td>{{ $order->tax_total }}</td></tr>
-<tr><th>Total</th><th>{{ config('shop.currency') }} {{ $order->grand_total }}</th></tr>
+<tr><td>Subtotal</td><td>{{ \App\Support\Money::format($order->subtotal) }}</td></tr>
+<tr><td>Discount</td><td>−{{ \App\Support\Money::format($order->discount_total) }}</td></tr>
+<tr><td>Shipping</td><td>{{ \App\Support\Money::format($order->shipping_total) }}</td></tr>
+<tr><td>Tax</td><td>{{ \App\Support\Money::format($order->tax_total) }}</td></tr>
+<tr><th>Total</th><th>{{ \App\Support\Money::format($order->grand_total) }}</th></tr>
 @if($refunds > 0)
 <tr><td>Refunded</td><td>{{ number_format($refunds,2) }}</td></tr>
 @endif
